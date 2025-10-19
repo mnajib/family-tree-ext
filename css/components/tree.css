@@ -15,9 +15,7 @@
     transition: all 0.3s ease;
 }
 
-/* Remove the transform that causes movement */
 .node:hover {
-    /* Remove transform: scale(1.05); that causes movement */
     filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
 }
 
@@ -30,7 +28,6 @@
     transition: all 0.3s ease;
 }
 
-/* Enhance hover effect on the rectangle instead */
 .node:hover .node-rect {
     stroke-width: 3;
     filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
@@ -59,21 +56,35 @@
     font-size: 14px;
 }
 
-/* Optional: Add a subtle background color change on hover */
 .node:hover .node-rect {
     fill: #f8f9fa;
 }
 
+.marriage-group {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* FIX: Diagonal marriage node (diamond shape) */
 .marriage-node {
     fill: #f39c12;
     stroke: #d68910;
     stroke-width: 2;
-    rx: 6;
+    transform: rotate(45deg); /* Make it diagonal */
     transition: all 0.3s ease;
 }
 
+/*
 .marriage-node:hover {
     filter: drop-shadow(0 2px 4px rgba(243, 156, 18, 0.4));
+    fill: #f1c40f;
+}
+*/
+
+.marriage-group:hover .marriage-node {
+    filter: drop-shadow(0 2px 6px rgba(243, 156, 18, 0.6));
+    fill: #f1c40f;
+    stroke-width: 3;
 }
 
 .link {
@@ -84,9 +95,11 @@
     transition: all 0.3s ease;
 }
 
+/* Make marriage links connect to the diamond */
 .link-marriage {
     stroke: #f39c12;
     stroke-dasharray: 5,5;
+    stroke-width: 2;
 }
 
 .link-adoption {
@@ -98,7 +111,12 @@
     stroke: #2ecc71;
 }
 
-/* Optional: Highlight links when hovering connected nodes */
+.marriage-group:hover ~ .links .link-marriage,
+.links .link-marriage:hover {
+    stroke-width: 3;
+    stroke-dasharray: 0; /* Solid line on hover */
+}
+
 .node:hover ~ .links .link,
 .links .link:hover {
     stroke-width: 3;

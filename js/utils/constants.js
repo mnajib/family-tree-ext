@@ -4,7 +4,7 @@ const CONSTANTS = {
     NODE_HEIGHT: 120,
     LEVEL_HEIGHT: 150,
     NODE_SPACING: 200,
-    MARRIAGE_NODE_SIZE: 20,
+    MARRIAGE_NODE_SIZE: 16, // Slightly smaller for diamond shape
     
     COLORS: {
         MALE: '#3498db',
