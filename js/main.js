@@ -6,6 +6,11 @@ const FamilyTreeApp = (function() {
         try {
             console.log('Initializing Family Tree App...');
             
+            // Check if D3 is loaded
+            if (typeof d3 === 'undefined') {
+                throw new Error('D3.js library failed to load. Please check the console for errors.');
+            }
+            
             // Get extension version and display it
             await displayVersionInfo();
             
@@ -153,14 +158,23 @@ New features available:
             <div style="background: white; color: #333; padding: 30px; border-radius: 15px; max-width: 500px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
                 <h2 style="color: #2c3e50; margin-bottom: 20px; border-bottom: 2px solid #3498db; padding-bottom: 10px;">${title}</h2>
                 <div style="text-align: left; margin-bottom: 25px; line-height: 1.6; white-space: pre-line;">${message}</div>
-                <button onclick="this.parentElement.parentElement.remove()" 
-                        style="background: #3498db; color: white; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;">
+                <button id="welcome-close-btn" style="background: #3498db; color: white; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;">
                     Start Exploring →
                 </button>
             </div>
         `;
         
         document.body.appendChild(welcomeOverlay);
+        
+        // Add event listener properly (not inline)
+        const closeBtn = document.getElementById('welcome-close-btn');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function() {
+                if (welcomeOverlay.parentNode) {
+                    welcomeOverlay.remove();
+                }
+            });
+        }
         
         // Auto-close after 15 seconds
         setTimeout(() => {
@@ -184,23 +198,19 @@ New features available:
             font-weight: bold;
             z-index: 10000;
         `;
-        errorDiv.textContent = message;
+        errorDiv.innerHTML = `
+            ${message}
+            <button id="reload-btn" style="margin-left: 20px; background: white; color: #e74c3c; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">
+                Reload Page
+            </button>
+        `;
         document.body.appendChild(errorDiv);
         
-        // Also add a reload button
-        const reloadBtn = document.createElement('button');
-        reloadBtn.textContent = 'Reload Page';
-        reloadBtn.style.cssText = `
-            margin-left: 20px;
-            background: white;
-            color: #e74c3c;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 3px;
-            cursor: pointer;
-        `;
-        reloadBtn.onclick = () => location.reload();
-        errorDiv.appendChild(reloadBtn);
+        // Add reload button listener
+        const reloadBtn = document.getElementById('reload-btn');
+        if (reloadBtn) {
+            reloadBtn.addEventListener('click', () => location.reload());
+        }
     }
     
     // Public API

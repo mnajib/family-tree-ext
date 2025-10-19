@@ -3,6 +3,8 @@ const TreeRenderer = (function() {
     let svg = null;
     let g = null;
     let currentData = null;
+    let nodes = null;
+    let links = null;
     
     function initialize(svgElement, containerGroup) {
         svg = svgElement;
@@ -26,26 +28,15 @@ const TreeRenderer = (function() {
     }
     
     function createTreeLayout(data) {
-        // This is a simplified tree layout
-        // In a real implementation, you'd use d3.tree() or d3.cluster()
-        
-        const nodes = data.people.map(person => {
-            const relationships = data.relationships.filter(rel => 
-                rel.from === person.id || rel.to === person.id
-            );
-            
-            // Calculate level based on relationships
-            let level = 0;
-            const marriages = relationships.filter(rel => rel.type === CONSTANTS.RELATIONSHIP_TYPES.MARRIAGE);
-            if (marriages.length > 0) {
-                level = 1;
-            }
-            
-            // Simple positioning for demo - replace with proper tree layout
+        // Simple grid layout for demo - replace with proper tree algorithm
+        const nodes = data.people.map((person, index) => {
+            // Simple positioning - you'll want to replace this with a proper tree layout
+            const row = Math.floor(index / 3);
+            const col = index % 3;
             return {
                 ...person,
-                x: Math.random() * 800 + 100, // Random for demo
-                y: level * CONSTANTS.LEVEL_HEIGHT + 100
+                x: col * CONSTANTS.NODE_SPACING + 150,
+                y: row * CONSTANTS.LEVEL_HEIGHT + 100
             };
         });
         
@@ -56,14 +47,18 @@ const TreeRenderer = (function() {
     }
     
     function renderTree(treeLayout) {
+        // Store references to nodes and links
+        nodes = treeLayout.nodes;
+        links = treeLayout.links;
+        
         // Render links (relationships) first so they appear behind nodes
-        renderLinks(treeLayout.links, treeLayout.nodes);
+        renderLinks(links, nodes);
         
         // Render nodes (people)
-        renderNodes(treeLayout.nodes);
+        renderNodes(nodes);
         
         // Render marriage nodes
-        renderMarriageNodes(treeLayout.links, treeLayout.nodes);
+        renderMarriageNodes(links, nodes);
     }
     
     function renderLinks(links, nodes) {
@@ -73,12 +68,16 @@ const TreeRenderer = (function() {
             const sourceNode = nodes.find(n => n.id === link.from);
             const targetNode = nodes.find(n => n.id === link.to);
             
-            if (!sourceNode || !targetNode) return;
+            if (!sourceNode || !targetNode) {
+                console.warn('Missing node for link:', link);
+                return;
+            }
             
             // Create curved path
             const path = linkGroup.append("path")
                 .attr("class", `link link-${link.type}`)
-                .attr("d", createCurvedPath(sourceNode, targetNode, link.type));
+                .attr("d", createCurvedPath(sourceNode, targetNode, link.type))
+                .datum(link); // Bind data to the path
                 
             // Add tooltip
             path.append("title")
@@ -117,56 +116,58 @@ const TreeRenderer = (function() {
     function renderNodes(nodes) {
         const nodeGroup = g.append("g").attr("class", "nodes");
         
-        nodes.forEach(node => {
-            const nodeElement = nodeGroup.append("g")
-                .attr("class", `node node-${node.gender}`)
-                .attr("transform", `translate(${node.x}, ${node.y})`)
-                .on("click", () => handleNodeClick(node));
-            
-            // Add rectangle background
-            nodeElement.append("rect")
-                .attr("class", "node-rect")
-                .attr("width", CONSTANTS.NODE_WIDTH)
-                .attr("height", CONSTANTS.NODE_HEIGHT)
-                .attr("x", -CONSTANTS.NODE_WIDTH / 2)
-                .attr("y", -CONSTANTS.NODE_HEIGHT / 2);
-            
-            // Add photo placeholder
-            nodeElement.append("circle")
-                .attr("r", 25)
-                .attr("cx", 0)
-                .attr("cy", -30)
-                .attr("fill", "#e0e0e0");
-            
-            // Add name
-            nodeElement.append("text")
-                .attr("class", "node-text node-name")
-                .attr("text-anchor", "middle")
-                .attr("y", 10)
-                .text(node.name);
-            
-            // Add birth date
-            nodeElement.append("text")
-                .attr("class", "node-text")
-                .attr("text-anchor", "middle")
-                .attr("y", 30)
-                .text(`b. ${Helpers.formatDate(node.birthDate)}`);
-            
-            // Add notes if available
-            if (node.notes) {
-                nodeElement.append("text")
-                    .attr("class", "node-text")
-                    .attr("text-anchor", "middle")
-                    .attr("y", 50)
-                    .text(node.notes)
-                    .attr("font-size", "10px")
-                    .attr("fill", "#666");
-            }
-            
-            // Add tooltip
-            nodeElement.append("title")
-                .text(getNodeTooltip(node));
-        });
+        const nodeElements = nodeGroup.selectAll(".node")
+            .data(nodes, d => d.id) // Use id as key function for proper data binding
+            .enter()
+            .append("g")
+            .attr("class", d => `node node-${d.gender}`)
+            .attr("transform", d => `translate(${d.x}, ${d.y})`)
+            .on("click", function(event, d) {
+                handleNodeClick(d);
+            });
+        
+        // Add rectangle background
+        nodeElements.append("rect")
+            .attr("class", "node-rect")
+            .attr("width", CONSTANTS.NODE_WIDTH)
+            .attr("height", CONSTANTS.NODE_HEIGHT)
+            .attr("x", -CONSTANTS.NODE_WIDTH / 2)
+            .attr("y", -CONSTANTS.NODE_HEIGHT / 2);
+        
+        // Add photo placeholder
+        nodeElements.append("circle")
+            .attr("r", 25)
+            .attr("cx", 0)
+            .attr("cy", -30)
+            .attr("fill", "#e0e0e0");
+        
+        // Add name
+        nodeElements.append("text")
+            .attr("class", "node-text node-name")
+            .attr("text-anchor", "middle")
+            .attr("y", 10)
+            .text(d => d.name);
+        
+        // Add birth date
+        nodeElements.append("text")
+            .attr("class", "node-text")
+            .attr("text-anchor", "middle")
+            .attr("y", 30)
+            .text(d => `b. ${Helpers.formatDate(d.birthDate)}`);
+        
+        // Add notes if available
+        nodeElements.append("text")
+            .attr("class", "node-text")
+            .attr("text-anchor", "middle")
+            .attr("y", 50)
+            .text(d => d.notes || "")
+            .attr("font-size", "10px")
+            .attr("fill", "#666")
+            .attr("display", d => d.notes ? "block" : "none");
+        
+        // Add tooltip
+        nodeElements.append("title")
+            .text(d => getNodeTooltip(d));
     }
     
     function renderMarriageNodes(links, nodes) {
@@ -213,14 +214,23 @@ const TreeRenderer = (function() {
     }
     
     function handleNodeClick(node) {
+        if (!node || !node.id) {
+            console.warn('Invalid node clicked:', node);
+            return;
+        }
+        
         // Highlight related nodes
         highlightRelatedNodes(node.id);
         
         // Show node details in sidebar
-        FormHandler.showNodeDetails(node);
+        if (typeof FormHandler !== 'undefined' && FormHandler.showNodeDetails) {
+            FormHandler.showNodeDetails(node);
+        }
     }
     
     function highlightRelatedNodes(nodeId) {
+        if (!nodes) return;
+        
         // Reset all nodes
         g.selectAll(".node")
             .select(".node-rect")
@@ -229,7 +239,7 @@ const TreeRenderer = (function() {
         
         // Highlight selected node
         g.selectAll(".node")
-            .filter(d => d.id === nodeId)
+            .filter(d => d && d.id === nodeId)
             .select(".node-rect")
             .attr("stroke-width", 4)
             .attr("fill", "#f0f8ff");
@@ -242,7 +252,7 @@ const TreeRenderer = (function() {
         relationships.forEach(rel => {
             const relatedNodeId = rel.from === nodeId ? rel.to : rel.from;
             g.selectAll(".node")
-                .filter(d => d.id === relatedNodeId)
+                .filter(d => d && d.id === relatedNodeId)
                 .select(".node-rect")
                 .attr("stroke-width", 3)
                 .attr("fill", "#fff8f0");
@@ -262,6 +272,7 @@ const TreeRenderer = (function() {
     
     return {
         initialize,
-        render
+        render,
+        highlightRelatedNodes
     };
 })();
