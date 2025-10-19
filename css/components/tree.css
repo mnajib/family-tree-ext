@@ -15,8 +15,10 @@
     transition: all 0.3s ease;
 }
 
+/* Remove the transform that causes movement */
 .node:hover {
-    transform: scale(1.05);
+    /* Remove transform: scale(1.05); that causes movement */
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
 }
 
 .node-rect {
@@ -25,6 +27,13 @@
     stroke-width: 2;
     rx: 8;
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    transition: all 0.3s ease;
+}
+
+/* Enhance hover effect on the rectangle instead */
+.node:hover .node-rect {
+    stroke-width: 3;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
 }
 
 .node-male .node-rect {
@@ -50,11 +59,21 @@
     font-size: 14px;
 }
 
+/* Optional: Add a subtle background color change on hover */
+.node:hover .node-rect {
+    fill: #f8f9fa;
+}
+
 .marriage-node {
     fill: #f39c12;
     stroke: #d68910;
     stroke-width: 2;
     rx: 6;
+    transition: all 0.3s ease;
+}
+
+.marriage-node:hover {
+    filter: drop-shadow(0 2px 4px rgba(243, 156, 18, 0.4));
 }
 
 .link {
@@ -62,6 +81,7 @@
     stroke: #95a5a6;
     stroke-width: 2;
     pointer-events: none;
+    transition: all 0.3s ease;
 }
 
 .link-marriage {
@@ -76,4 +96,10 @@
 
 .link-biological {
     stroke: #2ecc71;
+}
+
+/* Optional: Highlight links when hovering connected nodes */
+.node:hover ~ .links .link,
+.links .link:hover {
+    stroke-width: 3;
 }
