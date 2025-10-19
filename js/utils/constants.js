@@ -1,10 +1,10 @@
 // Constants used throughout the application
 const CONSTANTS = {
-    NODE_WIDTH: 180,
-    NODE_HEIGHT: 120,
-    LEVEL_HEIGHT: 150,
-    NODE_SPACING: 200,
-    MARRIAGE_NODE_SIZE: 16, // Slightly smaller for diamond shape
+    NODE_WIDTH: 160,  // Slightly smaller for better spacing
+    NODE_HEIGHT: 100,
+    LEVEL_HEIGHT: 120, // Reduced for compact layout
+    NODE_SPACING: 180,
+    MARRIAGE_NODE_SIZE: 16,
     
     COLORS: {
         MALE: '#3498db',
