@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Tree Visualizer</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components/tree.css">
+    <link rel="stylesheet" href="css/components/controls.css">
+    <link rel="stylesheet" href="css/components/forms.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🌳</div>
+                <h1>Family Tree Visualizer</h1>
+                <!--
+                <h1>Family Tree Visualizer <small id="version-display" style="font-size: 12px; opacity: 0.8;"></small></h1>
+                -->
+            </div>
+            <div class="controls" id="header-controls">
+                <!-- Dynamic controls will be inserted here -->
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar" id="sidebar">
+                <!-- Dynamic sidebar content will be inserted here -->
+            </div>
+            
+            <div class="visualization-area">
+                <div id="family-tree"></div>
+                <div class="zoom-controls" id="zoom-controls">
+                    <!-- Dynamic zoom controls will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- D3.js Library -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    
+    <!-- Module Loader -->
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    
+    <!-- Core Modules -->
+    <script src="js/modules/dataManager.js"></script>
+    <script src="js/modules/zoomController.js"></script>
+    <script src="js/modules/treeRenderer.js"></script>
+    <script src="js/modules/formHandler.js"></script>
+    <script src="js/modules/exportImport.js"></script>
+    
+    <!-- Main Application -->
+    <script src="js/main.js"></script>
+</body>
+</html>

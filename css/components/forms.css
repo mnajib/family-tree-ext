@@ -1,0 +1,113 @@
+.main-content {
+    display: flex;
+    height: 100%;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 300px;
+    background: #f8f9fa;
+    border-right: 1px solid #eaeaea;
+    padding: 20px;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title i {
+    font-size: 18px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #555;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-actions button {
+    flex: 1;
+    justify-content: center;
+    padding: 10px;
+}
+
+.legend {
+    margin-top: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.legend-color {
+    width: 20px;
+    height: 10px;
+    margin-right: 10px;
+    border-radius: 2px;
+}
+
+.data-import-export {
+    margin-top: 20px;
+}
+
+.data-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.data-actions button {
+    flex: 1;
+    justify-content: center;
+}
+
+.instructions {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.instructions ul {
+    padding-left: 20px;
+    margin-top: 8px;
+}
+
+.instructions li {
+    margin-bottom: 5px;
+}

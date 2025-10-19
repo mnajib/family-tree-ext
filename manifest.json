@@ -1,0 +1,39 @@
+{
+  "manifest_version": 2,
+  "name": "Family Tree Visualizer",
+  "version": "1.0.0",
+  "description": "A zoomable, dynamic family tree visualization tool",
+  
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  
+  "browser_action": {
+    "default_title": "Open Family Tree",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "48": "assets/icons/icon-48.png"
+    }
+  },
+  
+  "background": {
+    "scripts": ["js/background.js"],
+    "persistent": false
+  },
+  
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  
+  "web_accessible_resources": [
+    "assets/*",
+    "index.html",
+    "css/*",
+    "js/*"
+  ],
+  
+  "content_security_policy": "script-src 'self' 'unsafe-eval' https://d3js.org; object-src 'self'"
+}

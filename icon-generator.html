@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Family Tree Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .instructions {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        .canvas-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .canvas-item {
+            text-align: center;
+        }
+        .canvas-item canvas {
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .download-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .download-btn:hover {
+            background: #2980b9;
+        }
+        .file-structure {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌳 Family Tree Extension Icon Generator</h1>
+        
+        <div class="instructions">
+            <h3>How to Use:</h3>
+            <ol>
+                <li>Right-click each canvas below and select "Save image as..."</li>
+                <li>Save them with the exact names shown</li>
+                <li>Place them in the <code>assets/icons/</code> folder</li>
+            </ol>
+        </div>
+
+        <div class="canvas-container">
+            <div class="canvas-item">
+                <h3>icon-16.png</h3>
+                <canvas id="canvas16" width="16" height="16"></canvas>
+                <br>
+                <button class="download-btn" onclick="downloadCanvas('canvas16', 'icon-16.png')">
+                    Download icon-16.png
+                </button>
+            </div>
+            
+            <div class="canvas-item">
+                <h3>icon-48.png</h3>
+                <canvas id="canvas48" width="48" height="48"></canvas>
+                <br>
+                <button class="download-btn" onclick="downloadCanvas('canvas48', 'icon-48.png')">
+                    Download icon-48.png
+                </button>
+            </div>
+            
+            <div class="canvas-item">
+                <h3>icon-128.png</h3>
+                <canvas id="canvas128" width="128" height="128"></canvas>
+                <br>
+                <button class="download-btn" onclick="downloadCanvas('canvas128', 'icon-128.png')">
+                    Download icon-128.png
+                </button>
+            </div>
+        </div>
+
+        <div class="file-structure">
+            <strong>Required File Structure:</strong><br>
+            family-tree-plugin/<br>
+            ├── manifest.json<br>
+            ├── icon-generator.html (this file)<br>
+            ├── assets/<br>
+            │   └── icons/<br>
+            │       ├── <strong>icon-16.png</strong><br>
+            │       ├── <strong>icon-48.png</strong><br>
+            │       └── <strong>icon-128.png</strong><br>
+            └── ...other files...
+        </div>
+
+        <div class="instructions">
+            <h3>After Saving Icons:</h3>
+            <ol>
+                <li>Make sure all 3 icon files are in <code>assets/icons/</code></li>
+                <li>Test your extension in Firefox by going to <code>about:debugging</code></li>
+                <li>Click "Load Temporary Add-on" and select your <code>manifest.json</code></li>
+                <li>You should see the tree icon in your Firefox toolbar!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function createIcon(size, id) {
+            const canvas = document.getElementById(id);
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#2c3e50';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Tree trunk
+            ctx.fillStyle = '#8B4513';
+            const trunkWidth = size * 0.2;
+            const trunkHeight = size * 0.4;
+            const trunkX = (size - trunkWidth) / 2;
+            const trunkY = size * 0.6;
+            ctx.fillRect(trunkX, trunkY, trunkWidth, trunkHeight);
+            
+            // Tree crown
+            ctx.fillStyle = '#27ae60';
+            ctx.beginPath();
+            ctx.arc(size/2, size/3, size/3, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Family symbol (silhouette)
+            ctx.fillStyle = '#ffffff';
+            if (size >= 48) {
+                // For larger icons, add simple family silhouettes
+                const personSize = size * 0.1;
+                
+                // Left person (adult)
+                ctx.beginPath();
+                ctx.arc(size * 0.35, size * 0.5, personSize, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Right person (adult)
+                ctx.beginPath();
+                ctx.arc(size * 0.65, size * 0.5, personSize, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Child in middle
+                ctx.beginPath();
+                ctx.arc(size * 0.5, size * 0.65, personSize * 0.7, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        // Generate all icons when page loads
+        createIcon(16, 'canvas16');
+        createIcon(48, 'canvas48');
+        createIcon(128, 'canvas128');
+    </script>
+</body>
+</html>
